@@ -23,6 +23,10 @@ class GenDataForCourier:
         return {"login": login, "password": password, "firstName": first_name}
 
     @staticmethod
+    def courier_payload():
+        return GenDataForCourier.gen_courier()
+
+    @staticmethod
     def static_password():
         password = "12345678"
         return password
@@ -33,6 +37,13 @@ class GenDataForCourier:
         return login
 
     @staticmethod
+    def courier_payload_static_credentials():
+        return {
+            "login": GenDataForCourier.static_login(),
+            "password": GenDataForCourier.static_password(),
+        }
+
+    @staticmethod
     def static_nonexistent_password():
         nonexistent_password = "11123**7"
         return nonexistent_password
@@ -41,6 +52,13 @@ class GenDataForCourier:
     def static_nonexistent_login():
         nonexistent_login = "nonuserabu17"
         return nonexistent_login
+
+    @staticmethod
+    def courier_payload_static_nonexistent_credentials():
+        return {
+            "login": GenDataForCourier.static_nonexistent_login(),
+            "password": GenDataForCourier.static_nonexistent_password(),
+        }
 
 
 class GenDataForOdred:
@@ -94,3 +112,15 @@ class GenDataForOdred:
 
         comment = GenDataForOdred.fake.sentence()
         return comment
+
+    @staticmethod
+    def order_payload_without_color():
+        return {
+            "lastName": GenDataForOdred.gen_last_name_from_create_order(),
+            "address": GenDataForOdred.gen_address_from_create_order(),
+            "metroStation": GenDataForOdred.gen_metro_station_from_create_order(),
+            "phone": GenDataForOdred.gen_phone_from_create_order(),
+            "rentTime": GenDataForOdred.gen_rent_time_from_create_order(),
+            "deliveryDate": GenDataForOdred.gen_delivery_date_from_create_order(),
+            "comment": GenDataForOdred.gen_comment_from_create_order(),
+        }
